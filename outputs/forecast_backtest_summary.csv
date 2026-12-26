@@ -1,0 +1,2 @@
+train_days,test_days,mae_orders_per_day,rmse_orders_per_day,mape_pct,pi_95_coverage_pct
+42,14,23.6,26.7,4.61,100.0

@@ -1,0 +1,3 @@
+segment,customers,avg_day_orders_since_launch,avg_day_aov_inr,avg_day_net_gmv_per_cust,avg_day_cm_per_cust,avg_pre_launch_orders,avg_pre_launch_gmv,note
+Day-Only Customers,28612,3.968,575.46,2242.54,376.68,3.73,2152.28,Descriptive comparison only (non-causal; self-selected segments)
+Night-Ordering Customers,8968,3.439,574.72,1939.81,325.8,3.454,1991.08,Descriptive comparison only (non-causal; self-selected segments)

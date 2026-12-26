@@ -1,0 +1,5 @@
+check,free_delivery,control,test,p_value,balanced
+City distribution (4 cities),"21,098 users","20,902 users",Chi-square,0.4925,True
+Pre-launch active rate (W1-W8),0.8682,0.8577,Welch t-test,0.0017,False
+Pre-launch orders per user (W1-W8),3.4076,3.4141,Welch t-test,0.8257,True
+Pre-launch GMV per user (W1-W8),1961.7794,1972.9106,Welch t-test,0.5337,True
