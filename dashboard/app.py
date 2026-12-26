@@ -11,7 +11,6 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Zippto Night Owl Analytics",
-    page_icon="🦉",
     layout="wide",
 )
 
@@ -68,8 +67,8 @@ sn_df = data["sn_agg"].copy()
 rep_df = data["repeat_agg"].copy()
 
 # Sidebar Filters
-st.sidebar.title("🦉 Zippto Night Owl")
-st.sidebar.caption("Interactive Analytics & CFO Decision Support")
+st.sidebar.title("Zippto Night Owl")
+st.sidebar.caption("Executive Analytics & Decision Support")
 
 period_opt = st.sidebar.radio(
     "Analysis Period",
@@ -112,11 +111,12 @@ night_store_cost_filtered = float(fsn["night_store_cost"].sum()) * group_share i
 frep = rep_df[rep_df["city_clean"].isin(sel_cities) & rep_df["experiment_group"].isin(sel_groups)].copy()
 
 # Header
-st.title("🦉 Zippto Night Owl — Delivery Analytics & Decision Dashboard")
+st.title("Zippto Night Owl — Delivery Analytics & Decision Dashboard")
 st.caption(
     "Cleaned delivered orders across 16 weeks (2026-08-03 to 2026-11-22 IST). "
     "Night = 00:00–04:00 IST; Launch = 2026-09-28 00:00 IST (Week 9)."
 )
+st.divider()
 
 if fdf.empty:
     st.warning("No data matches the current filter selection. Please adjust sidebar filters.")
