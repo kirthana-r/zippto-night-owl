@@ -187,12 +187,22 @@ with tabs[0]:
         )
         st.plotly_chart(fig_gmv, use_container_width=True)
 
-    st.subheader("12 Business Questions Summary")
+    st.subheader("12 Business Questions & SQL Queries")
     st.dataframe(
-        data["answers"][["question_number", "business_question", "final_numerical_answer", "validation_status"]],
+        data["answers"][["question_number", "business_question", "final_numerical_answer", "sql_query", "relevant_assumptions", "validation_status"]],
         use_container_width=True,
         hide_index=True,
     )
+    with st.expander("View Formatted SQL Query by Question"):
+        q_sel = st.selectbox(
+            "Select Question",
+            data["answers"]["question_number"].tolist(),
+            format_func=lambda q: f"Q{q}: {data['answers'].loc[data['answers']['question_number']==q, 'business_question'].iloc[0]}",
+        )
+        q_row = data["answers"][data["answers"]["question_number"] == q_sel].iloc[0]
+        st.markdown(f"**Answer:** {q_row['final_numerical_answer']}")
+        st.markdown(f"**Assumptions:** {q_row['relevant_assumptions']}")
+        st.code(q_row["sql_query"], language="sql")
 
 # 2. Night vs Day Performance
 with tabs[1]:

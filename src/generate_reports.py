@@ -1,6 +1,7 @@
 """Generate CFO Decision Memo (1-page PDF) and Final Technical Report PDF using ReportLab."""
 from __future__ import annotations
 
+import html
 import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -98,7 +99,11 @@ def build_cfo_memo(out_path: str) -> None:
     doc.build(story)
 
 
-def build_final_report(out_path: str, dashboard_url: str = "Pending deployment", repo_url: str = "Pending GitHub push") -> None:
+def build_final_report(
+    out_path: str,
+    dashboard_url: str = "https://zippto-night-owl-application.streamlit.app/",
+    repo_url: str = "https://github.com/kirthana-r/zippto-night-owl",
+) -> None:
     """Build comprehensive multi-page Final Report PDF."""
     s = _styles()
     doc = SimpleDocTemplate(
@@ -155,16 +160,19 @@ def build_final_report(out_path: str, dashboard_url: str = "Pending deployment",
     story.append(_styled_table(dq_rows, col_widths=[14 * mm, 36 * mm, 16 * mm, 16 * mm, 16 * mm, 82 * mm]))
 
     story.append(PageBreak())
-    story.append(Paragraph("<b>4. All 12 Business Questions &amp; Reproducible Answers</b>", s["h2"]))
-    ans_rows = [["Q#", "Business Question", "Final Numerical Answer", "Status"]]
+    story.append(Paragraph("<b>4. All 12 Business Questions &amp; Reproducible SQL Queries</b>", s["h2"]))
+    ans_rows = [["Q#", "Business Question & Assumptions", "Final Numerical Answer", "DuckDB SQL Query", "Status"]]
     for r in ans.itertuples():
+        sql_escaped = html.escape(str(r.sql_query)).replace("\n", "<br/>")
+        q_block = f"<b>{html.escape(str(r.business_question))}</b><br/><i>{html.escape(str(r.relevant_assumptions))}</i>"
         ans_rows.append([
             f"Q{r.question_number}",
-            Paragraph(str(r.business_question), s["tbl"]),
-            Paragraph(str(r.final_numerical_answer), s["tbl"]),
+            Paragraph(q_block, s["tbl"]),
+            Paragraph(html.escape(str(r.final_numerical_answer)), s["tbl"]),
+            Paragraph(f"<font face='Courier' size='6.2'>{sql_escaped}</font>", s["tbl"]),
             str(r.validation_status),
         ])
-    story.append(_styled_table(ans_rows, col_widths=[10 * mm, 64 * mm, 92 * mm, 14 * mm]))
+    story.append(_styled_table(ans_rows, col_widths=[8 * mm, 44 * mm, 42 * mm, 76 * mm, 10 * mm]))
 
     story.append(Paragraph("<b>5. Unit Economics &amp; Store-Night Allocation</b>", s["h2"]))
     story.append(Paragraph(
