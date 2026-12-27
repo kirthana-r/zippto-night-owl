@@ -188,18 +188,22 @@ with tabs[0]:
         st.plotly_chart(fig_gmv, use_container_width=True)
 
     st.subheader("12 Business Questions & SQL Queries")
+    answers_disp = data["answers"].copy()
+    answers_disp["sql_query"] = answers_disp["sql_query"].apply(
+        lambda q: "\n".join(line for line in str(q).splitlines() if not line.lstrip().startswith("--")).strip()
+    )
     st.dataframe(
-        data["answers"][["question_number", "business_question", "final_numerical_answer", "sql_query", "relevant_assumptions", "validation_status"]],
+        answers_disp[["question_number", "business_question", "final_numerical_answer", "sql_query", "relevant_assumptions", "validation_status"]],
         use_container_width=True,
         hide_index=True,
     )
     with st.expander("View Formatted SQL Query by Question"):
         q_sel = st.selectbox(
             "Select Question",
-            data["answers"]["question_number"].tolist(),
-            format_func=lambda q: f"Q{q}: {data['answers'].loc[data['answers']['question_number']==q, 'business_question'].iloc[0]}",
+            answers_disp["question_number"].tolist(),
+            format_func=lambda q: f"Q{q}: {answers_disp.loc[answers_disp['question_number']==q, 'business_question'].iloc[0]}",
         )
-        q_row = data["answers"][data["answers"]["question_number"] == q_sel].iloc[0]
+        q_row = answers_disp[answers_disp["question_number"] == q_sel].iloc[0]
         st.markdown(f"**Answer:** {q_row['final_numerical_answer']}")
         st.markdown(f"**Assumptions:** {q_row['relevant_assumptions']}")
         st.code(q_row["sql_query"], language="sql")
