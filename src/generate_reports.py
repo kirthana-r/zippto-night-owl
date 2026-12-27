@@ -65,35 +65,35 @@ def build_cfo_memo(out_path: str) -> None:
         Paragraph("<b>RECOMMENDATION: MODIFY NIGHT DELIVERY — Exit Hyderabad &amp; Gurugram; End Free-Delivery Subsidy; Optimize Bengaluru &amp; Mumbai</b>", s["h2"]),
         Paragraph(
             "Night delivery (00:00–04:00 IST) generated 29,343 delivered orders (16.89% of post-launch volume) and an 85.72% repeat rate, "
-            "with superior reliability (80.31% on-time vs. 66.58% day). However, <b>night delivery is contribution-margin negative at -₹24.36/order "
-            "(-₹714,893 total loss over 8 weeks)</b>, and the free-delivery subsidy eroded margin (-33.13% variable CM/user) while its order lift "
+            "with superior reliability (80.31% on-time vs. 66.58% day). However, <b>night delivery is contribution-margin negative at -Rs.24.36/order "
+            "(-Rs.714,893 total loss over 8 weeks)</b>, and the free-delivery subsidy eroded margin (-33.13% variable CM/user) while its order lift "
             "decayed from +36.57% in Week 9 to -0.03% by Week 16. Blanket expansion or continuation is financially unjustified; we recommend targeted modification.",
             s["body"],
         ),
         Paragraph("<b>1. Three Strongest Pieces of Numerical Evidence</b>", s["h2"]),
-        Paragraph("• <b>Negative Unit Economics Driven by Fixed Store-Night Overhead:</b> Variable CM per night order is +₹45.87 (₹110.87 net rev − ₹58.00 rider − ₹7.00 packaging), requiring <b>50.1 orders/store-night</b> to cover the ₹2,300/store-night fixed cost. Actual volume averaged 32.75 orders/store-night (₹70.23 fixed cost/order), yielding <b>-₹24.36 CM/order</b> vs. +₹94.88/order for day.", s["bullet"]),
-        Paragraph("• <b>Severe City Divergence:</b> Hyderabad (-₹54.67/order; -₹276,700) and Gurugram (-₹53.49/order; -₹280,222) account for <b>77.9% of total night losses</b> at ~23 orders/store-night. Bengaluru (-₹4.69/order; 45.0 orders/store-night) is near break-even, and Mumbai (-₹12.34/order; 40.1 orders/store-night) is recoverable.", s["bullet"]),
-        Paragraph("• <b>Free-Delivery Experiment Failed Commercial Viability:</b> Across 42,000 assigned users (no SRM, p=0.339), free delivery lifted night orders/user by +14.85% (0.7467 vs 0.6501, p=1.66e-10) but had <b>no significant effect on new buyer conversion</b> (21.53% vs 21.18%, p=0.377) or AOV (₹475.54 vs ₹474.54, p=0.707), decayed to <b>-0.03% by Week 16 (p=0.994)</b>, and cut night variable CM/user by <b>-33.13%</b> (₹25.71 vs ₹38.44, p=7.31e-54).", s["bullet"]),
+        Paragraph("• <b>Negative Unit Economics Driven by Fixed Store-Night Overhead:</b> Variable CM per night order is +Rs.45.87 (Rs.110.87 net rev − Rs.58.00 rider − Rs.7.00 packaging), requiring <b>50.1 orders/store-night</b> to cover the Rs.2,300/store-night fixed cost. Actual volume averaged 32.75 orders/store-night (Rs.70.23 fixed cost/order), yielding <b>-Rs.24.36 CM/order</b> vs. +Rs.94.88/order for day.", s["bullet"]),
+        Paragraph("• <b>Severe City Divergence:</b> Hyderabad (-Rs.54.67/order; -Rs.276,700) and Gurugram (-Rs.53.49/order; -Rs.280,222) account for <b>77.9% of total night losses</b> at ~23 orders/store-night. Bengaluru (-Rs.4.69/order; 45.0 orders/store-night) is near break-even, and Mumbai (-Rs.12.34/order; 40.1 orders/store-night) is recoverable.", s["bullet"]),
+        Paragraph("• <b>Free-Delivery Experiment Failed Commercial Viability:</b> Across 42,000 assigned users (no SRM, p=0.339), free delivery lifted night orders/user by +14.85% (0.7467 vs 0.6501, p=1.66e-10) but had <b>no significant effect on new buyer conversion</b> (21.53% vs 21.18%, p=0.377) or AOV (Rs.475.54 vs Rs.474.54, p=0.707), decayed to <b>-0.03% by Week 16 (p=0.994)</b>, and cut night variable CM/user by <b>-33.13%</b> (Rs.25.71 vs Rs.38.44, p=7.31e-54).", s["bullet"]),
     ]
 
     summary_tbl = _styled_table([
         ["Segment / City (Since Launch)", "Orders", "Orders / Store-Night", "Var. CM / Order", "Post-Store CM / Order", "Total Night CM (8 Wks)"],
-        ["Night — Bengaluru (4 stores)", "10,070", "45.0", "+₹46.47", "-₹4.69", "-₹47,253"],
-        ["Night — Mumbai (4 stores)", "8,973", "40.1", "+₹45.08", "-₹12.34", "-₹110,718"],
-        ["Night — Gurugram (4 stores)", "5,239", "23.4", "+₹44.85", "-₹53.49", "-₹280,222"],
-        ["Night — Hyderabad (4 stores)", "5,061", "22.6", "+₹47.12", "-₹54.67", "-₹276,700"],
-        ["All Night vs. Day Benchmark", "29,343 vs 144,383", "32.75 (Night)", "+₹45.87 vs +₹94.88", "-₹24.36 vs +₹94.88", "-₹714,893 vs +₹13.70M"],
+        ["Night — Bengaluru (4 stores)", "10,070", "45.0", "+Rs.46.47", "-Rs.4.69", "-Rs.47,253"],
+        ["Night — Mumbai (4 stores)", "8,973", "40.1", "+Rs.45.08", "-Rs.12.34", "-Rs.110,718"],
+        ["Night — Gurugram (4 stores)", "5,239", "23.4", "+Rs.44.85", "-Rs.53.49", "-Rs.280,222"],
+        ["Night — Hyderabad (4 stores)", "5,061", "22.6", "+Rs.47.12", "-Rs.54.67", "-Rs.276,700"],
+        ["All Night vs. Day Benchmark", "29,343 vs 144,383", "32.75 (Night)", "+Rs.45.87 vs +Rs.94.88", "-Rs.24.36 vs +Rs.94.88", "-Rs.714,893 vs +Rs.13.70M"],
     ], col_widths=[44 * mm, 26 * mm, 26 * mm, 26 * mm, 28 * mm, 32 * mm])
     story.append(Spacer(1, 2 * mm))
     story.append(summary_tbl)
 
     story.extend([
         Paragraph("<b>2. Financial Implications, Risks &amp; Limitations</b>", s["h2"]),
-        Paragraph("• <b>Run-Rate Impact:</b> Status quo burns ₹714.9k per 8 weeks (~₹4.65M annualized). Exiting Hyderabad &amp; Gurugram saves ₹556.9k/8 weeks (~₹3.62M/yr) immediately. Ending the ₹25 free-delivery waiver recovers ~₹12.73/assigned user in variable CM.", s["bullet"]),
-        Paragraph("• <b>Risks &amp; Limitations:</b> (1) No app-session exposure log prevents separating pure awareness from intent; (2) Minor pre-launch active-rate imbalance (86.82% vs 85.77%, p=0.0017) slightly favors treatment; (3) Refund rate is higher at night (2.72% vs 1.81% day); under 100% refund-cost absorption, night CM worsens by ~₹10/order; (4) 4-week forecast projects 13,433 night orders (~30.0/store-night), confirming organic growth alone will not reach the 50.1 break-even.", s["bullet"]),
+        Paragraph("• <b>Run-Rate Impact:</b> Status quo burns Rs.714.9k per 8 weeks (~Rs.4.65M annualized). Exiting Hyderabad &amp; Gurugram saves Rs.556.9k/8 weeks (~Rs.3.62M/yr) immediately. Ending the Rs.25 free-delivery waiver recovers ~Rs.12.73/assigned user in variable CM.", s["bullet"]),
+        Paragraph("• <b>Risks &amp; Limitations:</b> (1) No app-session exposure log prevents separating pure awareness from intent; (2) Minor pre-launch active-rate imbalance (86.82% vs 85.77%, p=0.0017) slightly favors treatment; (3) Refund rate is higher at night (2.72% vs 1.81% day); under 100% refund-cost absorption, night CM worsens by ~Rs.10/order; (4) 4-week forecast projects 13,433 night orders (~30.0/store-night), confirming organic growth alone will not reach the 50.1 break-even.", s["bullet"]),
         Paragraph("<b>3. Recommended Next Steps (Next 30–60 Days)</b>", s["h2"]),
         Paragraph("1. <b>Pause night operations</b> in Hyderabad &amp; Gurugram (8 stores) to stop 78% of night losses immediately.<br/>"
-                  "2. <b>Discontinue blanket free night delivery</b>; reinstate ₹25 delivery fee or restrict free delivery to baskets &ge; ₹600.<br/>"
+                  "2. <b>Discontinue blanket free night delivery</b>; reinstate Rs.25 delivery fee or restrict free delivery to baskets &ge; Rs.600.<br/>"
                   "3. <b>Concentrate night hours</b> in top Bengaluru &amp; Mumbai stores (or consolidate to 2 stores/city) to lift utilization above 50 orders/store-night, and audit night-specific refund drivers (2.72% vs 1.81%).", s["bullet"]),
     ])
     doc.build(story)
@@ -129,8 +129,8 @@ def build_final_report(
         Paragraph(
             "Zippto launched Night Owl delivery (00:00–04:00 IST) in Week 9 (28 Sep 2026) across 16 night-enabled stores (4 per city). "
             "Across 16 weeks, we audited 340,249 raw order rows into 316,981 cleaned delivered orders (173,726 since launch; 29,343 night orders, 16.89% share). "
-            "While night delivery achieved strong repeat usage (85.72% repeat rate) and 80.31% on-time delivery, it is <b>contribution-margin negative at -₹24.36/order (-₹714,893 total)</b> "
-            "because 32.75 orders/store-night falls short of the 50.1 orders/store-night break-even required to cover the ₹2,300/store-night fixed cost. "
+            "While night delivery achieved strong repeat usage (85.72% repeat rate) and 80.31% on-time delivery, it is <b>contribution-margin negative at -Rs.24.36/order (-Rs.714,893 total)</b> "
+            "because 32.75 orders/store-night falls short of the 50.1 orders/store-night break-even required to cover the Rs.2,300/store-night fixed cost. "
             "Furthermore, the free-delivery experiment (+14.85% lift in night orders/user) suffered severe novelty decay (+36.57% in W9 to -0.03% in W16) and reduced variable CM/user by -33.13%.",
             s["body"],
         ),
@@ -176,17 +176,17 @@ def build_final_report(
 
     story.append(Paragraph("<b>5. Unit Economics &amp; Store-Night Allocation</b>", s["h2"]))
     story.append(Paragraph(
-        "Night store fixed cost (₹2,300/store/night × 16 night-enabled stores × 56 nights = ₹2,060,800) is accounted for via a complete 896-row store-night grid "
-        "(0 zero-order store-nights observed). Before fixed store cost, night orders generate +₹45.87/order variable CM; after ₹70.23/order allocated store cost, "
-        "<b>night orders are contribution-margin NEGATIVE (-₹24.36/order)</b>. Under a stricter sensitivity where 100% of refunded GMV is absorbed as lost inventory, night CM is -₹34.43/order.",
+        "Night store fixed cost (Rs.2,300/store/night × 16 night-enabled stores × 56 nights = Rs.2,060,800) is accounted for via a complete 896-row store-night grid "
+        "(0 zero-order store-nights observed). Before fixed store cost, night orders generate +Rs.45.87/order variable CM; after Rs.70.23/order allocated store cost, "
+        "<b>night orders are contribution-margin NEGATIVE (-Rs.24.36/order)</b>. Under a stricter sensitivity where 100% of refunded GMV is absorbed as lost inventory, night CM is -Rs.34.43/order.",
         s["body"],
     ))
     ue_rows = [["City", "Day Part", "Orders", "Var. CM/Ord", "Store Cost", "CM/Ord", "Total CM (INR)", "Break-Even/Night"]]
     for r in ue_city.itertuples():
         be = f"{r.breakeven_orders_per_store_night:.1f}" if pd.notna(r.breakeven_orders_per_store_night) else "—"
         ue_rows.append([
-            r.city, r.day_part, f"{int(r.orders):,}", f"₹{r.variable_cm_per_order:.2f}",
-            f"₹{r.night_store_cost_total:,.0f}", f"₹{r.cm_per_order:.2f}", f"₹{r.cm_total:,.0f}", be,
+            r.city, r.day_part, f"{int(r.orders):,}", f"Rs.{r.variable_cm_per_order:.2f}",
+            f"Rs.{r.night_store_cost_total:,.0f}", f"Rs.{r.cm_per_order:.2f}", f"Rs.{r.cm_total:,.0f}", be,
         ])
     story.append(_styled_table(ue_rows, col_widths=[24 * mm, 16 * mm, 18 * mm, 22 * mm, 24 * mm, 20 * mm, 30 * mm, 26 * mm]))
 
@@ -237,7 +237,7 @@ def build_final_report(
     story.append(Paragraph("<b>9. Limitations &amp; Recommendations</b>", s["h2"]))
     story.append(Paragraph(
         "• <b>Limitations:</b> Lack of session-level app-open denominator for true exposed conversion; minor pre-launch active-rate imbalance (p=0.0017); 8-week post-launch window.<br/>"
-        "• <b>Recommendations:</b> Exit Hyderabad &amp; Gurugram night operations, end the blanket ₹25 free-delivery subsidy, and focus on lifting Bengaluru &amp; Mumbai above 50.1 orders/store-night.",
+        "• <b>Recommendations:</b> Exit Hyderabad &amp; Gurugram night operations, end the blanket Rs.25 free-delivery subsidy, and focus on lifting Bengaluru &amp; Mumbai above 50.1 orders/store-night.",
         s["body"],
     ))
 

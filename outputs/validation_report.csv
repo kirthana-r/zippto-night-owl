@@ -2,9 +2,9 @@ check_id,check_name,expected,actual,status
 VAL-01,Zero duplicate order_ids in cleaned tables,0 / 0 / 0,0 / 0 / 0,PASS
 VAL-02,Cleaned delivered orders count & zero test orders,316981 & 0 test,316981 & 0 test,PASS
 VAL-03,IST night hours (0..3) & zero pre-launch night orders,"{0,1,2,3} & 0","{np.int32(0), np.int32(1), np.int32(2), np.int32(3)} & 0",PASS
-VAL-04,Refunds excluded from orders & 100% GMV reconciled,"0 & ₹3,374,553.45","0 & ₹3,374,553.45",PASS
+VAL-04,Refunds excluded from orders & 100% GMV reconciled,"0 & Rs.3,374,553.45","0 & Rs.3,374,553.45",PASS
 VAL-05,Normalized city matches stores.city 100%,0 mismatches,0 mismatches,PASS
-VAL-06,Complete 896 store-night grid & cost total,"896 & ₹2,060,800.00","896 & ₹2,060,800.00",PASS
-VAL-07,Independent Pandas vs UE Night/Day CM match,"₹-714,893.05 / ₹13,699,481.55","₹-714,893.05 / ₹13,699,481.55",PASS
+VAL-06,Complete 896 store-night grid & cost total,"896 & Rs.2,060,800.00","896 & Rs.2,060,800.00",PASS
+VAL-07,Independent Pandas vs UE Night/Day CM match,"Rs.-714,893.05 / Rs.13,699,481.55","Rs.-714,893.05 / Rs.13,699,481.55",PASS
 VAL-08,"Experiment ITT denominator matches assigned users (42,000)",42000,42000,PASS
-VAL-09,Dashboard aggregates match delivered orders & store-nights,"316981 & ₹179,631,206.20 & ₹2,060,800.00","316981 & ₹179,631,206.20 & ₹2,060,800.00",PASS
+VAL-09,Dashboard aggregates match delivered orders & store-nights,"316981 & Rs.179,631,206.20 & Rs.2,060,800.00","316981 & Rs.179,631,206.20 & Rs.2,060,800.00",PASS

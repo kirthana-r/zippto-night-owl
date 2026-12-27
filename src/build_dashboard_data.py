@@ -79,7 +79,7 @@ def build_dashboard_data() -> None:
 
     print("Dashboard aggregated files written:")
     print(f"  dashboard_agg_orders.csv: {len(agg_fact):,} rows, sum(orders)={int(agg_fact['orders'].sum()):,}")
-    print(f"  dashboard_agg_store_nights.csv: {len(sn_agg):,} rows, sum(cost)=₹{sn_agg['night_store_cost'].sum():,.0f}")
+    print(f"  dashboard_agg_store_nights.csv: {len(sn_agg):,} rows, sum(cost)=Rs.{sn_agg['night_store_cost'].sum():,.0f}")
     print(f"  dashboard_repeat_summary.csv: {len(repeat_agg):,} rows")
 
 

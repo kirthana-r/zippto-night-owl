@@ -52,9 +52,9 @@ def run_business_questions() -> pd.DataFrame:
         (5, "On-time delivery percentage for night and day orders since launch",
          "On-time defined as delivered_minutes <= promised_minutes on cleaned delivered orders since launch."),
         (6, "Contribution margin per order for night and day orders since launch",
-         "Net revenue = 0.22*(net_gmv - discount) + delivery_fee; less rider cost, ₹7 packaging, and ₹2,300/store-night across all 896 night-enabled store-nights."),
+         "Net revenue = 0.22*(net_gmv - discount) + delivery_fee; less rider cost, Rs.7 packaging, and Rs.2,300/store-night across all 896 night-enabled store-nights."),
         (7, "City with the most negative contribution margin per night order",
-         "Allocates full city night-store fixed costs (4 night-enabled stores/city x 56 nights x ₹2,300) over city night orders."),
+         "Allocates full city night-store fixed costs (4 night-enabled stores/city x 56 nights x Rs.2,300) over city night orders."),
         (8, "Night repeat rate (% of customers with >=1 night order who placed >=2)",
          "Evaluated on cleaned delivered night orders since launch grouped by customer_id."),
         (9, "Refund rate (refunded GMV as % of GMV) for night and day orders since launch",
@@ -76,7 +76,7 @@ def run_business_questions() -> pd.DataFrame:
             ans = f"{int(df.iloc[0, 0]):,}"
         elif q_num == 2:
             ans = "; ".join(
-                f"#{int(r.city_rank)} {r.city}: ₹{r.net_gmv_inr:,.2f}"
+                f"#{int(r.city_rank)} {r.city}: Rs.{r.net_gmv_inr:,.2f}"
                 for r in df.itertuples()
             )
         elif q_num == 3:
@@ -84,7 +84,7 @@ def run_business_questions() -> pd.DataFrame:
             ans = f"{r.night_order_share_pct:.2f}% ({int(r.night_orders):,} / {int(r.total_since_launch_orders):,})"
         elif q_num == 4:
             ans = "; ".join(
-                f"{r.day_part}: ₹{r.avg_gmv_aov_inr:,.2f}"
+                f"{r.day_part}: Rs.{r.avg_gmv_aov_inr:,.2f}"
                 for r in df.itertuples()
             )
         elif q_num == 5:
@@ -94,12 +94,12 @@ def run_business_questions() -> pd.DataFrame:
             )
         elif q_num == 6:
             ans = "; ".join(
-                f"{r.day_part}: ₹{r.cm_per_order_inr:,.2f}"
+                f"{r.day_part}: Rs.{r.cm_per_order_inr:,.2f}"
                 for r in df.itertuples()
             )
         elif q_num == 7:
             r = df.iloc[0]
-            ans = f"{r.city} (₹{r.cm_per_night_order_inr:,.2f}/order; total ₹{r.total_night_cm_inr:,.2f})"
+            ans = f"{r.city} (Rs.{r.cm_per_night_order_inr:,.2f}/order; total Rs.{r.total_night_cm_inr:,.2f})"
         elif q_num == 8:
             r = df.iloc[0]
             ans = f"{r.night_repeat_rate_pct:.2f}% ({int(r.repeat_night_customers):,} / {int(r.night_customers):,})"

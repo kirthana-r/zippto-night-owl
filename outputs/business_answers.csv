@@ -2,7 +2,7 @@ question_number,business_question,final_numerical_answer,sql_query,relevant_assu
 1,Delivered orders after cleaning across all 16 weeks,"316,981","-- Q1: Delivered orders after cleaning across all 16 weeks
 SELECT COUNT(*) AS delivered_orders_all_16_weeks
 FROM delivered_orders;","Excludes 3,579 duplicate order rows, 900 test orders, 8,661 cancelled orders, and 10,005 refund rows (not counted as orders).",PASS
-2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: ₹32,123,771.74; #2 Mumbai: ₹29,164,027.49; #3 Gurugram: ₹17,017,372.66; #4 Hyderabad: ₹16,815,852.52","-- Q2: Net GMV (GMV minus refunds) by city since launch, ranked
+2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: Rs.32,123,771.74; #2 Mumbai: Rs.29,164,027.49; #3 Gurugram: Rs.17,017,372.66; #4 Hyderabad: Rs.16,815,852.52","-- Q2: Net GMV (GMV minus refunds) by city since launch, ranked
 SELECT
     city_clean AS city,
     COUNT(*) AS delivered_orders,
@@ -21,7 +21,7 @@ SELECT
     ROUND(100.0 * SUM(CASE WHEN is_night THEN 1 ELSE 0 END) / COUNT(*), 4) AS night_order_share_pct
 FROM delivered_orders
 WHERE since_launch = TRUE;",Night = 00:00 to before 04:00 IST after converting legacy_pos UTC timestamps to IST.,PASS
-4,Average GMV AOV for night and day orders since launch,Night: ₹475.08; Day: ₹575.30,"-- Q4: Average GMV AOV for night and day orders since launch
+4,Average GMV AOV for night and day orders since launch,Night: Rs.475.08; Day: Rs.575.30,"-- Q4: Average GMV AOV for night and day orders since launch
 SELECT
     day_part,
     COUNT(*) AS delivered_orders,
@@ -41,7 +41,7 @@ FROM delivered_orders
 WHERE since_launch = TRUE
 GROUP BY day_part
 ORDER BY day_part DESC;",On-time defined as delivered_minutes <= promised_minutes on cleaned delivered orders since launch.,PASS
-6,Contribution margin per order for night and day orders since launch,Night: ₹-24.36; Day: ₹94.88,"-- Q6: Contribution margin per order for night and day orders since launch
+6,Contribution margin per order for night and day orders since launch,Night: Rs.-24.36; Day: Rs.94.88,"-- Q6: Contribution margin per order for night and day orders since launch
 -- Includes all store-nights (including any zero-order store-nights) from store_nights table
 WITH order_economics AS (
     SELECT
@@ -70,8 +70,8 @@ SELECT
     ROUND((o.total_net_revenue - o.total_rider_cost - o.total_packaging_cost - CASE WHEN o.is_night THEN s.total_night_store_cost ELSE 0.0 END) / o.orders, 2) AS cm_per_order_inr
 FROM order_economics o
 CROSS JOIN store_night_total s
-ORDER BY o.day_part DESC;","Net revenue = 0.22*(net_gmv - discount) + delivery_fee; less rider cost, ₹7 packaging, and ₹2,300/store-night across all 896 night-enabled store-nights.",PASS
-7,City with the most negative contribution margin per night order,"Hyderabad (₹-54.67/order; total ₹-276,700.42)","-- Q7: City with the most negative contribution margin per night order
+ORDER BY o.day_part DESC;","Net revenue = 0.22*(net_gmv - discount) + delivery_fee; less rider cost, Rs.7 packaging, and Rs.2,300/store-night across all 896 night-enabled store-nights.",PASS
+7,City with the most negative contribution margin per night order,"Hyderabad (Rs.-54.67/order; total Rs.-276,700.42)","-- Q7: City with the most negative contribution margin per night order
 WITH city_night_orders AS (
     SELECT
         city_clean AS city,
@@ -99,7 +99,7 @@ SELECT
     ROUND((o.total_net_revenue - o.total_rider_cost - o.total_packaging_cost - s.total_night_store_cost) / o.night_orders, 2) AS cm_per_night_order_inr
 FROM city_night_orders o
 JOIN city_store_nights s ON o.city = s.city
-ORDER BY cm_per_night_order_inr ASC;","Allocates full city night-store fixed costs (4 night-enabled stores/city x 56 nights x ₹2,300) over city night orders.",PASS
+ORDER BY cm_per_night_order_inr ASC;","Allocates full city night-store fixed costs (4 night-enabled stores/city x 56 nights x Rs.2,300) over city night orders.",PASS
 8,Night repeat rate (% of customers with >=1 night order who placed >=2),"85.72% (7,687 / 8,968)","-- Q8: Night repeat rate (% of customers with >=1 night order who placed >=2 night orders since launch)
 WITH cust_night AS (
     SELECT

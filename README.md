@@ -5,8 +5,8 @@ End-to-end analytics engineering, statistical experimentation, unit economics mo
 ## Executive Summary & CFO Recommendation
 **Recommendation: MODIFY Night Delivery** — Exit Hyderabad and Gurugram night operations immediately, discontinue the blanket free-delivery subsidy, and focus on lifting Bengaluru and Mumbai above the **50.1 orders/store-night** break-even threshold.
 
-- **Night Unit Economics:** Variable CM is **+₹45.87/order**, but ₹2,300/store-night fixed overhead across 16 stores × 56 nights (₹2,060,800) yields **-₹24.36 CM/order (-₹714,893 total)** vs. **+₹94.88/order (+₹13.70M)** for Day.
-- **City Divergence:** Hyderabad (**-₹54.67/order**, -₹276.7k) and Gurugram (**-₹53.49/order**, -₹280.2k) drive 77.9% of night losses; Bengaluru (-₹4.69/order, 45.0 orders/store-night) is near break-even.
+- **Night Unit Economics:** Variable CM is **+Rs.45.87/order**, but Rs.2,300/store-night fixed overhead across 16 stores × 56 nights (Rs.2,060,800) yields **-Rs.24.36 CM/order (-Rs.714,893 total)** vs. **+Rs.94.88/order (+Rs.13.70M)** for Day.
+- **City Divergence:** Hyderabad (**-Rs.54.67/order**, -Rs.276.7k) and Gurugram (**-Rs.53.49/order**, -Rs.280.2k) drive 77.9% of night losses; Bengaluru (-Rs.4.69/order, 45.0 orders/store-night) is near break-even.
 - **Free-Delivery Experiment (N=42,000):** +14.85% lift in night orders/user (p=1.66e-10), but **no significant lift in buyer conversion** (p=0.377), **full novelty decay to -0.03% by Week 16** (p=0.994), and **-33.13% drop in night variable CM/user** (p=7.31e-54).
 
 ## Project Structure

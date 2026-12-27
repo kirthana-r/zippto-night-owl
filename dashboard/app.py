@@ -142,10 +142,10 @@ repeat_rate_pct = 100.0 * rep_night_cust / tot_night_cust if tot_night_cust else
 
 k1, k2, k3, k4, k5, k6, k7 = st.columns(7)
 k1.metric("Delivered Orders", f"{tot_orders:,}")
-k2.metric("Gross GMV", f"₹{tot_gmv/1e6:,.2f}M")
-k3.metric("Net GMV", f"₹{tot_net_gmv/1e6:,.2f}M")
-k4.metric("AOV (GMV)", f"₹{aov:,.2f}")
-k5.metric("CM Total / Order", f"₹{tot_cm/1e6:,.2f}M", f"₹{cm_per_ord:,.2f}/ord")
+k2.metric("Gross GMV", f"Rs.{tot_gmv/1e6:,.2f}M")
+k3.metric("Net GMV", f"Rs.{tot_net_gmv/1e6:,.2f}M")
+k4.metric("AOV (GMV)", f"Rs.{aov:,.2f}")
+k5.metric("CM Total / Order", f"Rs.{tot_cm/1e6:,.2f}M", f"Rs.{cm_per_ord:,.2f}/ord")
 k6.metric("On-Time %", f"{ontime_pct:.2f}%")
 k7.metric("Refund / Repeat", f"{refund_pct:.2f}%", f"Repeat: {repeat_rate_pct:.1f}%")
 

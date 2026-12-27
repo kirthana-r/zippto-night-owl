@@ -55,8 +55,8 @@ def run_validation() -> pd.DataFrame:
     ref_in_deliv = int((delivered["status"] == "REFUNDED").sum())
     total_ref_pandas = float(-refunds["gmv"].sum())
     total_ref_linked = float(delivered["refund_gmv"].sum())
-    add_check("VAL-04", "Refunds excluded from orders & 100% GMV reconciled", f"0 & ₹{total_ref_pandas:,.2f}",
-              f"{ref_in_deliv} & ₹{total_ref_linked:,.2f}",
+    add_check("VAL-04", "Refunds excluded from orders & 100% GMV reconciled", f"0 & Rs.{total_ref_pandas:,.2f}",
+              f"{ref_in_deliv} & Rs.{total_ref_linked:,.2f}",
               ref_in_deliv == 0 and abs(total_ref_pandas - total_ref_linked) < 0.01)
 
     # 5. City mapping matches stores.city 100%
@@ -70,8 +70,8 @@ def run_validation() -> pd.DataFrame:
     actual_sn = len(store_nights)
     expected_sn_cost = expected_sn * float(cost_sheet["night_store_cost_per_store_per_night_inr"])
     actual_sn_cost = float(store_nights["night_store_cost"].sum())
-    add_check("VAL-06", "Complete 896 store-night grid & cost total", f"{expected_sn} & ₹{expected_sn_cost:,.2f}",
-              f"{actual_sn} & ₹{actual_sn_cost:,.2f}",
+    add_check("VAL-06", "Complete 896 store-night grid & cost total", f"{expected_sn} & Rs.{expected_sn_cost:,.2f}",
+              f"{actual_sn} & Rs.{actual_sn_cost:,.2f}",
               actual_sn == expected_sn and abs(expected_sn_cost - actual_sn_cost) < 0.01)
 
     # 7. Independent Pandas vs UE/SQL cross-check for Night & Day CM
@@ -80,8 +80,8 @@ def run_validation() -> pd.DataFrame:
     night_cm_ue = float(ue_dp.loc[ue_dp["day_part"] == "Night", "cm_total"].iloc[0])
     day_cm_pd = float(sl[~sl["is_night"]]["cm_before_store"].sum())
     day_cm_ue = float(ue_dp.loc[ue_dp["day_part"] == "Day", "cm_total"].iloc[0])
-    add_check("VAL-07", "Independent Pandas vs UE Night/Day CM match", f"₹{night_cm_pd:,.2f} / ₹{day_cm_pd:,.2f}",
-              f"₹{night_cm_ue:,.2f} / ₹{day_cm_ue:,.2f}",
+    add_check("VAL-07", "Independent Pandas vs UE Night/Day CM match", f"Rs.{night_cm_pd:,.2f} / Rs.{day_cm_pd:,.2f}",
+              f"Rs.{night_cm_ue:,.2f} / Rs.{day_cm_ue:,.2f}",
               abs(night_cm_pd - night_cm_ue) < 0.05 and abs(day_cm_pd - day_cm_ue) < 0.05)
 
     # 8. Experiment denominator check
@@ -97,8 +97,8 @@ def run_validation() -> pd.DataFrame:
     deliv_gmv_sum = float(delivered["gmv"].sum())
     dash_sn_sum = float(dash_sn["night_store_cost"].sum())
     add_check("VAL-09", "Dashboard aggregates match delivered orders & store-nights",
-              f"{n_deliv} & ₹{deliv_gmv_sum:,.2f} & ₹{expected_sn_cost:,.2f}",
-              f"{dash_ord_sum} & ₹{dash_gmv_sum:,.2f} & ₹{dash_sn_sum:,.2f}",
+              f"{n_deliv} & Rs.{deliv_gmv_sum:,.2f} & Rs.{expected_sn_cost:,.2f}",
+              f"{dash_ord_sum} & Rs.{dash_gmv_sum:,.2f} & Rs.{dash_sn_sum:,.2f}",
               dash_ord_sum == n_deliv and abs(dash_gmv_sum - deliv_gmv_sum) < 0.05 and abs(dash_sn_sum - expected_sn_cost) < 0.01)
 
     val_df = pd.DataFrame(checks)
