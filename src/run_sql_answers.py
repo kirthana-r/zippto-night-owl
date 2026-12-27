@@ -75,13 +75,13 @@ def run_business_questions() -> pd.DataFrame:
         if q_num == 1:
             ans = f"{int(df.iloc[0, 0]):,}"
         elif q_num == 2:
-            ans = "; ".join(
-                f"#{int(r.city_rank)} {r.city}: Rs.{r.net_gmv_inr:,.2f}"
+            ans = " | ".join(
+                f"{int(r.city_rank)}. {r.city} (Rs.{r.net_gmv_inr / 1e6:.2f}M)"
                 for r in df.itertuples()
             )
         elif q_num == 3:
             r = df.iloc[0]
-            ans = f"{r.night_order_share_pct:.2f}% ({int(r.night_orders):,} / {int(r.total_since_launch_orders):,})"
+            ans = f"{r.night_order_share_pct:.2f}%"
         elif q_num == 4:
             ans = "; ".join(
                 f"{r.day_part}: Rs.{r.avg_gmv_aov_inr:,.2f}"

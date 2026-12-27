@@ -2,7 +2,7 @@ question_number,business_question,final_numerical_answer,sql_query,relevant_assu
 1,Delivered orders after cleaning across all 16 weeks,"316,981","-- Q1: Delivered orders after cleaning across all 16 weeks
 SELECT COUNT(*) AS delivered_orders_all_16_weeks
 FROM delivered_orders;","Excludes 3,579 duplicate order rows, 900 test orders, 8,661 cancelled orders, and 10,005 refund rows (not counted as orders).",PASS
-2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: Rs.32,123,771.74; #2 Mumbai: Rs.29,164,027.49; #3 Gurugram: Rs.17,017,372.66; #4 Hyderabad: Rs.16,815,852.52","-- Q2: Net GMV (GMV minus refunds) by city since launch, ranked
+2,"Net GMV (GMV minus refunds) by city since launch, ranked",1. Bengaluru (Rs.32.12M) | 2. Mumbai (Rs.29.16M) | 3. Gurugram (Rs.17.02M) | 4. Hyderabad (Rs.16.82M),"-- Q2: Net GMV (GMV minus refunds) by city since launch, ranked
 SELECT
     city_clean AS city,
     COUNT(*) AS delivered_orders,
@@ -14,7 +14,7 @@ FROM delivered_orders
 WHERE since_launch = TRUE
 GROUP BY city_clean
 ORDER BY net_gmv_inr DESC;",Since launch = >= 2026-09-28 00:00 IST. Refunds linked via base order_id (stripped '-R'). City spellings normalized.,PASS
-3,Percentage of since-launch orders that are night orders,"16.89% (29,343 / 173,726)","-- Q3: Percentage of since-launch orders that are night orders
+3,Percentage of since-launch orders that are night orders,16.89%,"-- Q3: Percentage of since-launch orders that are night orders
 SELECT
     COUNT(*) AS total_since_launch_orders,
     SUM(CASE WHEN is_night THEN 1 ELSE 0 END) AS night_orders,
