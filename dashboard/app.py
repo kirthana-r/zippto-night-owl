@@ -140,16 +140,16 @@ tot_night_cust = int(frep["customers"].sum())
 rep_night_cust = int(frep.loc[frep["order_bucket"] != "1 order", "customers"].sum())
 repeat_rate_pct = 100.0 * rep_night_cust / tot_night_cust if tot_night_cust else 0.0
 
-k1, k2, k3, k4 = st.columns(4)
-k1.metric("Delivered Orders", f"{tot_orders:,}")
-k2.metric("Gross GMV", f"Rs.{tot_gmv/1e6:,.2f}M")
-k3.metric("Net GMV", f"Rs.{tot_net_gmv/1e6:,.2f}M")
-k4.metric("AOV (GMV)", f"Rs.{aov:,.2f}")
+r1_c1, r1_c2, r1_c3, r1_c4 = st.columns(4)
+r1_c1.metric("Delivered Orders", f"{tot_orders:,}")
+r1_c2.metric("Gross GMV", f"Rs.{tot_gmv/1e6:,.2f}M")
+r1_c3.metric("Net GMV", f"Rs.{tot_net_gmv/1e6:,.2f}M")
+r1_c4.metric("AOV (GMV)", f"Rs.{aov:,.2f}")
 
-k5, k6, k7 = st.columns(3)
-k5.metric("Contribution Margin", f"Rs.{tot_cm/1e6:,.2f}M", f"Rs.{cm_per_ord:,.2f}/order")
-k6.metric("On-Time Delivery", f"{ontime_pct:.2f}%")
-k7.metric("Refund / Night Repeat", f"{refund_pct:.2f}%", f"Repeat: {repeat_rate_pct:.1f}%")
+r2_c1, r2_c2, r2_c3 = st.columns(3)
+r2_c1.metric("Contribution Margin", f"Rs.{tot_cm/1e6:,.2f}M", f"Rs.{cm_per_ord:,.2f} / order")
+r2_c2.metric("On-Time Delivery %", f"{ontime_pct:.2f}%")
+r2_c3.metric("Refund Rate", f"{refund_pct:.2f}%", f"Night Repeat: {repeat_rate_pct:.1f}%")
 
 tabs = st.tabs([
     "Executive Overview",
